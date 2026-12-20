@@ -53,4 +53,10 @@ public class Randevu
         Durum = "İptal";
         return true;
     }
+
+    // İki randevunun saatleri üst üste geliyor mu?
+    public bool SaatiKesisiyor(Randevu diger)
+    {
+        return Baslangic < diger.Bitis && Bitis > diger.Baslangic;
+    }
 }
