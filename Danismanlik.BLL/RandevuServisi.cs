@@ -37,6 +37,14 @@ public class RandevuServisi
             return "Geçmiş bir saate randevu verilemez.";
 
         Randevu yeni = new Randevu(danisman, ogrenciNo.Trim(), tur, baslangic, konu.Trim());
+
+        // Aynı danışmanın saati çakışan randevusu var mı? İptal edilenler sayılmaz.
+        foreach (Randevu eski in _randevuDeposu.Listele())
+        {
+            if (eski.Danisman.Id == danisman.Id && eski.Durum != "İptal" && yeni.SaatiKesisiyor(eski))
+                return "Bu saatte danışmanın başka randevusu var.";
+        }
+
         _randevuDeposu.Ekle(yeni);
         return "";
     }
