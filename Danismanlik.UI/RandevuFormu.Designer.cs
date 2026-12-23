@@ -56,6 +56,11 @@ namespace Danismanlik.UI
             colBitis = new DataGridViewTextBoxColumn();
             colDurum = new DataGridViewTextBoxColumn();
             colKonu = new DataGridViewTextBoxColumn();
+            lblNot = new Label();
+            txtNot = new TextBox();
+            btnOnayla = new Button();
+            btnTamamla = new Button();
+            btnIptal = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvRandevular).BeginInit();
             SuspendLayout();
             //
@@ -258,11 +263,67 @@ namespace Danismanlik.UI
             colKonu.Name = "colKonu";
             colKonu.ReadOnly = true;
             //
+            // lblNot
+            //
+            lblNot.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblNot.AutoSize = true;
+            lblNot.Location = new Point(20, 515);
+            lblNot.Name = "lblNot";
+            lblNot.Size = new Size(86, 15);
+            lblNot.TabIndex = 16;
+            lblNot.Text = "Görüşme notu:";
+            //
+            // txtNot
+            //
+            txtNot.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            txtNot.Location = new Point(130, 512);
+            txtNot.Name = "txtNot";
+            txtNot.Size = new Size(330, 23);
+            txtNot.TabIndex = 17;
+            //
+            // btnOnayla
+            //
+            btnOnayla.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnOnayla.Location = new Point(480, 508);
+            btnOnayla.Name = "btnOnayla";
+            btnOnayla.Size = new Size(110, 30);
+            btnOnayla.TabIndex = 18;
+            btnOnayla.Text = "Onayla";
+            btnOnayla.UseVisualStyleBackColor = true;
+            btnOnayla.Click += BtnOnayla_Click;
+            //
+            // btnTamamla
+            //
+            btnTamamla.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnTamamla.Location = new Point(600, 508);
+            btnTamamla.Name = "btnTamamla";
+            btnTamamla.Size = new Size(110, 30);
+            btnTamamla.TabIndex = 19;
+            btnTamamla.Text = "Tamamla";
+            btnTamamla.UseVisualStyleBackColor = true;
+            btnTamamla.Click += BtnTamamla_Click;
+            //
+            // btnIptal
+            //
+            btnIptal.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnIptal.Location = new Point(720, 508);
+            btnIptal.Name = "btnIptal";
+            btnIptal.Size = new Size(110, 30);
+            btnIptal.TabIndex = 20;
+            btnIptal.Text = "İptal Et";
+            btnIptal.UseVisualStyleBackColor = true;
+            btnIptal.Click += BtnIptal_Click;
+            //
             // RandevuFormu
             //
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(880, 515);
+            ClientSize = new Size(880, 555);
+            Controls.Add(btnIptal);
+            Controls.Add(btnTamamla);
+            Controls.Add(btnOnayla);
+            Controls.Add(txtNot);
+            Controls.Add(lblNot);
             Controls.Add(dgvRandevular);
             Controls.Add(lblMesaj);
             Controls.Add(btnOlustur);
@@ -313,5 +374,10 @@ namespace Danismanlik.UI
         private DataGridViewTextBoxColumn colBitis;
         private DataGridViewTextBoxColumn colDurum;
         private DataGridViewTextBoxColumn colKonu;
+        private Label lblNot;
+        private TextBox txtNot;
+        private Button btnOnayla;
+        private Button btnTamamla;
+        private Button btnIptal;
     }
 }

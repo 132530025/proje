@@ -73,8 +73,77 @@ public partial class RandevuFormu : Form
         dgvRandevular.Rows.Clear();
         foreach (Randevu r in _servis.RandevulariGetir())
         {
-            dgvRandevular.Rows.Add(r.Id, r.Danisman.AdSoyad, r.OgrenciNo, r.Tur.Ad,
+            int satir = dgvRandevular.Rows.Add(r.Id, r.Danisman.AdSoyad, r.OgrenciNo, r.Tur.Ad,
                 r.Baslangic.ToString("dd.MM.yyyy HH:mm"), r.Bitis.ToString("HH:mm"), r.Durum, r.Konu);
+
+            // Satıra randevu nesnesini de bağlıyoruz, düğmelerde seçili randevuyu buradan alacağız.
+            dgvRandevular.Rows[satir].Tag = r;
         }
+    }
+
+    private Randevu? SeciliRandevu()
+    {
+        if (dgvRandevular.CurrentRow == null)
+            return null;
+
+        return dgvRandevular.CurrentRow.Tag as Randevu;
+    }
+
+    private void BtnOnayla_Click(object? sender, EventArgs e)
+    {
+        Randevu? secili = SeciliRandevu();
+        if (secili == null)
+        {
+            lblMesaj.Text = "Önce listeden bir randevu seçin.";
+            return;
+        }
+
+        if (!_servis.Onayla(secili))
+        {
+            lblMesaj.Text = "Sadece bekleyen randevu onaylanabilir.";
+            return;
+        }
+
+        lblMesaj.Text = "Randevu onaylandı.";
+        ListeyiGoster();
+    }
+
+    private void BtnTamamla_Click(object? sender, EventArgs e)
+    {
+        Randevu? secili = SeciliRandevu();
+        if (secili == null)
+        {
+            lblMesaj.Text = "Önce listeden bir randevu seçin.";
+            return;
+        }
+
+        if (!_servis.Tamamla(secili, txtNot.Text))
+        {
+            lblMesaj.Text = "Randevu onaylı olmalı ve görüşme notu boş olmamalı.";
+            return;
+        }
+
+        lblMesaj.Text = "Randevu tamamlandı.";
+        txtNot.Clear();
+        ListeyiGoster();
+    }
+
+    private void BtnIptal_Click(object? sender, EventArgs e)
+    {
+        Randevu? secili = SeciliRandevu();
+        if (secili == null)
+        {
+            lblMesaj.Text = "Önce listeden bir randevu seçin.";
+            return;
+        }
+
+        if (!_servis.IptalEt(secili))
+        {
+            lblMesaj.Text = "Tamamlanmış veya iptal edilmiş randevu iptal edilemez.";
+            return;
+        }
+
+        lblMesaj.Text = "Randevu iptal edildi.";
+        ListeyiGoster();
     }
 }

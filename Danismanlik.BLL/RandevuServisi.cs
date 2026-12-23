@@ -48,4 +48,19 @@ public class RandevuServisi
         _randevuDeposu.Ekle(yeni);
         return "";
     }
+
+    public bool Onayla(Randevu randevu)
+    {
+        return randevu.Onayla();
+    }
+
+    public bool Tamamla(Randevu randevu, string not)
+    {
+        return randevu.Tamamla(not);
+    }
+
+    public bool IptalEt(Randevu randevu)
+    {
+        return randevu.IptalEt();
+    }
 }
