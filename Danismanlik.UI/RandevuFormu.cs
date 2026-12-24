@@ -24,6 +24,19 @@ public partial class RandevuFormu : Form
         dtpSaat.Value = DateTime.Today.AddHours(10);
 
         TurAciklamasiniGoster();
+
+        // Filtre kutuları: ilk seçenek "Tümü"
+        cmbFiltreDanisman.Items.Add("Tümü");
+        foreach (Danisman d in _servis.DanismanlariGetir())
+            cmbFiltreDanisman.Items.Add(d);
+        cmbFiltreDanisman.DisplayMember = nameof(Danisman.AdSoyad);
+        cmbFiltreDanisman.SelectedIndex = 0;
+        cmbFiltreDurum.SelectedIndex = 0;
+    }
+
+    private void Filtre_Degisti(object? sender, EventArgs e)
+    {
+        ListeyiGoster();
     }
 
     private void CmbTur_SelectedIndexChanged(object? sender, EventArgs e)
@@ -71,7 +84,14 @@ public partial class RandevuFormu : Form
     private void ListeyiGoster()
     {
         dgvRandevular.Rows.Clear();
-        foreach (Randevu r in _servis.RandevulariGetir())
+
+        // "Tümü" seçiliyse SelectedItem bir Danisman değildir, o zaman null olur.
+        Danisman? filtreDanisman = cmbFiltreDanisman.SelectedItem as Danisman;
+        string filtreDurum = cmbFiltreDurum.Text;
+        if (filtreDurum == "")
+            filtreDurum = "Tümü";
+
+        foreach (Randevu r in _servis.Ara(filtreDanisman, filtreDurum, txtAra.Text))
         {
             int satir = dgvRandevular.Rows.Add(r.Id, r.Danisman.AdSoyad, r.OgrenciNo, r.Tur.Ad,
                 r.Baslangic.ToString("dd.MM.yyyy HH:mm"), r.Bitis.ToString("HH:mm"), r.Durum, r.Konu);
