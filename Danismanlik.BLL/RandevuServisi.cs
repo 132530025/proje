@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Danismanlik.DAL;
 using Danismanlik.Entities;
 
@@ -22,6 +23,29 @@ public class RandevuServisi
     public Randevu[] RandevulariGetir()
     {
         return _randevuDeposu.Listele();
+    }
+
+    // danisman null ise bütün danışmanlar, durum "Tümü" ise bütün durumlar gelir.
+    public Randevu[] Ara(Danisman? danisman, string durum, string ogrenciNo)
+    {
+        List<Randevu> sonuc = new();
+        string arananNo = ogrenciNo.Trim();
+
+        foreach (Randevu r in _randevuDeposu.Listele())
+        {
+            if (danisman != null && r.Danisman.Id != danisman.Id)
+                continue;
+
+            if (durum != "Tümü" && r.Durum != durum)
+                continue;
+
+            if (arananNo != "" && !r.OgrenciNo.Contains(arananNo))
+                continue;
+
+            sonuc.Add(r);
+        }
+
+        return sonuc.ToArray();
     }
 
     // Randevu kaydedilirse "" döner, kaydedilmezse sebebini döner.

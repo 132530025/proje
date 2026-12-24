@@ -61,6 +61,11 @@ namespace Danismanlik.UI
             btnOnayla = new Button();
             btnTamamla = new Button();
             btnIptal = new Button();
+            lblFiltre = new Label();
+            cmbFiltreDanisman = new ComboBox();
+            cmbFiltreDurum = new ComboBox();
+            lblAra = new Label();
+            txtAra = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgvRandevular).BeginInit();
             SuspendLayout();
             //
@@ -202,12 +207,12 @@ namespace Danismanlik.UI
             dgvRandevular.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvRandevular.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvRandevular.Columns.AddRange(new DataGridViewColumn[] { colNo, colDanisman, colOgrenciNo, colTur, colBaslangic, colBitis, colDurum, colKonu });
-            dgvRandevular.Location = new Point(20, 245);
+            dgvRandevular.Location = new Point(20, 280);
             dgvRandevular.Name = "dgvRandevular";
             dgvRandevular.ReadOnly = true;
             dgvRandevular.RowHeadersVisible = false;
             dgvRandevular.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvRandevular.Size = new Size(840, 250);
+            dgvRandevular.Size = new Size(840, 215);
             dgvRandevular.TabIndex = 15;
             //
             // colNo
@@ -314,11 +319,61 @@ namespace Danismanlik.UI
             btnIptal.UseVisualStyleBackColor = true;
             btnIptal.Click += BtnIptal_Click;
             //
+            // lblFiltre
+            //
+            lblFiltre.AutoSize = true;
+            lblFiltre.Location = new Point(20, 250);
+            lblFiltre.Name = "lblFiltre";
+            lblFiltre.Size = new Size(38, 15);
+            lblFiltre.TabIndex = 21;
+            lblFiltre.Text = "Filtre:";
+            //
+            // cmbFiltreDanisman
+            //
+            cmbFiltreDanisman.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbFiltreDanisman.Location = new Point(130, 246);
+            cmbFiltreDanisman.Name = "cmbFiltreDanisman";
+            cmbFiltreDanisman.Size = new Size(220, 23);
+            cmbFiltreDanisman.TabIndex = 22;
+            cmbFiltreDanisman.SelectedIndexChanged += Filtre_Degisti;
+            //
+            // cmbFiltreDurum
+            //
+            cmbFiltreDurum.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbFiltreDurum.Items.AddRange(new object[] { "Tümü", "Bekliyor", "Onaylandı", "Tamamlandı", "İptal" });
+            cmbFiltreDurum.Location = new Point(360, 246);
+            cmbFiltreDurum.Name = "cmbFiltreDurum";
+            cmbFiltreDurum.Size = new Size(120, 23);
+            cmbFiltreDurum.TabIndex = 23;
+            cmbFiltreDurum.SelectedIndexChanged += Filtre_Degisti;
+            //
+            // lblAra
+            //
+            lblAra.AutoSize = true;
+            lblAra.Location = new Point(500, 250);
+            lblAra.Name = "lblAra";
+            lblAra.Size = new Size(72, 15);
+            lblAra.TabIndex = 24;
+            lblAra.Text = "Öğrenci no:";
+            //
+            // txtAra
+            //
+            txtAra.Location = new Point(580, 246);
+            txtAra.Name = "txtAra";
+            txtAra.Size = new Size(120, 23);
+            txtAra.TabIndex = 25;
+            txtAra.TextChanged += Filtre_Degisti;
+            //
             // RandevuFormu
             //
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(880, 555);
+            Controls.Add(txtAra);
+            Controls.Add(lblAra);
+            Controls.Add(cmbFiltreDurum);
+            Controls.Add(cmbFiltreDanisman);
+            Controls.Add(lblFiltre);
             Controls.Add(btnIptal);
             Controls.Add(btnTamamla);
             Controls.Add(btnOnayla);
@@ -379,5 +434,10 @@ namespace Danismanlik.UI
         private Button btnOnayla;
         private Button btnTamamla;
         private Button btnIptal;
+        private Label lblFiltre;
+        private ComboBox cmbFiltreDanisman;
+        private ComboBox cmbFiltreDurum;
+        private Label lblAra;
+        private TextBox txtAra;
     }
 }
