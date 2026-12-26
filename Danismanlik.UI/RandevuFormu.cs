@@ -13,9 +13,6 @@ public partial class RandevuFormu : Form
     {
         InitializeComponent();
 
-        cmbDanisman.DisplayMember = nameof(Danisman.AdSoyad);
-        cmbDanisman.DataSource = _servis.DanismanlariGetir();
-
         cmbTur.DisplayMember = nameof(GorusmeTuru.Ad);
         cmbTur.DataSource = _servis.TurleriGetir();
 
@@ -24,14 +21,31 @@ public partial class RandevuFormu : Form
         dtpSaat.Value = DateTime.Today.AddHours(10);
 
         TurAciklamasiniGoster();
+        DanismanlariYukle();
+        cmbFiltreDurum.SelectedIndex = 0;
+    }
 
-        // Filtre kutuları: ilk seçenek "Tümü"
+    private void DanismanlariYukle()
+    {
+        // Randevu verirken sadece aktif danışmanlar
+        cmbDanisman.DisplayMember = nameof(Danisman.AdSoyad);
+        cmbDanisman.DataSource = _servis.AktifDanismanlariGetir();
+
+        // Filtrede hepsi, ilk seçenek "Tümü"
+        cmbFiltreDanisman.Items.Clear();
         cmbFiltreDanisman.Items.Add("Tümü");
         foreach (Danisman d in _servis.DanismanlariGetir())
             cmbFiltreDanisman.Items.Add(d);
-        cmbFiltreDanisman.DisplayMember = nameof(Danisman.AdSoyad);
         cmbFiltreDanisman.SelectedIndex = 0;
-        cmbFiltreDurum.SelectedIndex = 0;
+    }
+
+    private void BtnDanismanlar_Click(object? sender, EventArgs e)
+    {
+        using var pencere = new DanismanFormu(_servis);
+        pencere.ShowDialog(this);
+
+        // Pencere kapanınca eklenen veya pasife alınan danışmanlar görünsün
+        DanismanlariYukle();
     }
 
     private void Filtre_Degisti(object? sender, EventArgs e)
