@@ -66,6 +66,7 @@ namespace Danismanlik.UI
             cmbFiltreDurum = new ComboBox();
             lblAra = new Label();
             txtAra = new TextBox();
+            btnDanismanlar = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvRandevular).BeginInit();
             SuspendLayout();
             //
@@ -364,11 +365,22 @@ namespace Danismanlik.UI
             txtAra.TabIndex = 25;
             txtAra.TextChanged += Filtre_Degisti;
             //
+            // btnDanismanlar
+            //
+            btnDanismanlar.Location = new Point(360, 15);
+            btnDanismanlar.Name = "btnDanismanlar";
+            btnDanismanlar.Size = new Size(110, 27);
+            btnDanismanlar.TabIndex = 26;
+            btnDanismanlar.Text = "Danışmanlar...";
+            btnDanismanlar.UseVisualStyleBackColor = true;
+            btnDanismanlar.Click += BtnDanismanlar_Click;
+            //
             // RandevuFormu
             //
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(880, 555);
+            Controls.Add(btnDanismanlar);
             Controls.Add(txtAra);
             Controls.Add(lblAra);
             Controls.Add(cmbFiltreDurum);
@@ -439,5 +451,6 @@ namespace Danismanlik.UI
         private ComboBox cmbFiltreDurum;
         private Label lblAra;
         private TextBox txtAra;
+        private Button btnDanismanlar;
     }
 }

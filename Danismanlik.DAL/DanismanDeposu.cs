@@ -18,4 +18,10 @@ public class DanismanDeposu
     {
         return _danismanlar.ToArray();
     }
+
+    public void Ekle(string adSoyad)
+    {
+        int yeniId = _danismanlar.Count + 1;
+        _danismanlar.Add(new Danisman(yeniId, adSoyad));
+    }
 }

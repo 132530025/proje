@@ -15,6 +15,39 @@ public class RandevuServisi
         return _danismanDeposu.Listele();
     }
 
+    // Randevu verirken sadece aktif danışmanlar seçilebilir.
+    public Danisman[] AktifDanismanlariGetir()
+    {
+        List<Danisman> aktifler = new();
+        foreach (Danisman d in _danismanDeposu.Listele())
+        {
+            if (d.Aktif)
+                aktifler.Add(d);
+        }
+        return aktifler.ToArray();
+    }
+
+    public bool DanismanEkle(string adSoyad)
+    {
+        if (string.IsNullOrWhiteSpace(adSoyad))
+            return false;
+
+        string temizAd = adSoyad.Trim();
+        foreach (Danisman d in _danismanDeposu.Listele())
+        {
+            if (string.Equals(d.AdSoyad, temizAd, StringComparison.OrdinalIgnoreCase))
+                return false;
+        }
+
+        _danismanDeposu.Ekle(temizAd);
+        return true;
+    }
+
+    public bool DanismanPasifeAl(Danisman danisman)
+    {
+        return danisman.PasifeAl();
+    }
+
     public GorusmeTuru[] TurleriGetir()
     {
         return new GorusmeTuru[] { new YuzYuzeGorusme(), new OnlineGorusme() };
@@ -51,6 +84,9 @@ public class RandevuServisi
     // Randevu kaydedilirse "" döner, kaydedilmezse sebebini döner.
     public string Olustur(Danisman danisman, string ogrenciNo, GorusmeTuru tur, DateTime baslangic, string konu)
     {
+        if (!danisman.Aktif)
+            return "Bu danışman pasif, randevu verilemez.";
+
         if (string.IsNullOrWhiteSpace(ogrenciNo))
             return "Öğrenci numarasını girin.";
 
