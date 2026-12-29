@@ -14,6 +14,12 @@ public class Danisman
         AdSoyad = adSoyad;
     }
 
+    // Veritabanından okurken kullanılır.
+    public Danisman(int id, string adSoyad, bool aktif) : this(id, adSoyad)
+    {
+        Aktif = aktif;
+    }
+
     public bool PasifeAl()
     {
         if (!Aktif)

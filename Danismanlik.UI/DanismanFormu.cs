@@ -20,22 +20,36 @@ public partial class DanismanFormu : Form
     private void ListeyiGoster()
     {
         lstDanismanlar.Items.Clear();
-        foreach (Danisman d in _servis.DanismanlariGetir())
-            lstDanismanlar.Items.Add(d);
+        try
+        {
+            foreach (Danisman d in _servis.DanismanlariGetir())
+                lstDanismanlar.Items.Add(d);
+        }
+        catch (Exception hata)
+        {
+            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+        }
     }
 
     private void BtnEkle_Click(object? sender, EventArgs e)
     {
-        if (!_servis.DanismanEkle(txtAd.Text))
+        try
         {
-            lblMesaj.Text = "Ad boş olamaz veya bu danışman zaten kayıtlı.";
-            txtAd.Focus();
-            return;
-        }
+            if (!_servis.DanismanEkle(txtAd.Text))
+            {
+                lblMesaj.Text = "Ad boş olamaz veya bu danışman zaten kayıtlı.";
+                txtAd.Focus();
+                return;
+            }
 
-        lblMesaj.Text = "Danışman eklendi.";
-        txtAd.Clear();
-        ListeyiGoster();
+            lblMesaj.Text = "Danışman eklendi.";
+            txtAd.Clear();
+            ListeyiGoster();
+        }
+        catch (Exception hata)
+        {
+            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+        }
     }
 
     private void BtnPasifeAl_Click(object? sender, EventArgs e)
@@ -46,13 +60,20 @@ public partial class DanismanFormu : Form
             return;
         }
 
-        if (!_servis.DanismanPasifeAl(secili))
+        try
         {
-            lblMesaj.Text = "Bu danışman zaten pasif.";
-            return;
-        }
+            if (!_servis.DanismanPasifeAl(secili))
+            {
+                lblMesaj.Text = "Bu danışman zaten pasif.";
+                return;
+            }
 
-        lblMesaj.Text = "Danışman pasife alındı.";
-        ListeyiGoster();
+            lblMesaj.Text = "Danışman pasife alındı.";
+            ListeyiGoster();
+        }
+        catch (Exception hata)
+        {
+            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+        }
     }
 }

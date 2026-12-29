@@ -26,6 +26,15 @@ public class Randevu
         Konu = konu;
     }
 
+    // Veritabanından okurken kullanılır, kayıtlı durum ve not geri yüklenir.
+    public Randevu(int id, Danisman danisman, string ogrenciNo, GorusmeTuru tur, DateTime baslangic, string konu,
+        string durum, string gorusmeNotu) : this(danisman, ogrenciNo, tur, baslangic, konu)
+    {
+        Id = id;
+        Durum = durum;
+        GorusmeNotu = gorusmeNotu;
+    }
+
     public bool Onayla()
     {
         if (Durum != "Bekliyor")

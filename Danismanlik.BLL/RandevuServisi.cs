@@ -7,7 +7,7 @@ namespace Danismanlik.BLL;
 
 public class RandevuServisi
 {
-    private readonly IRandevuDeposu _randevuDeposu = new BellekRandevuDeposu();
+    private readonly IRandevuDeposu _randevuDeposu = new MySqlRandevuDeposu();
     private readonly DanismanDeposu _danismanDeposu = new();
 
     public Danisman[] DanismanlariGetir()
@@ -39,13 +39,21 @@ public class RandevuServisi
                 return false;
         }
 
-        _danismanDeposu.Ekle(temizAd);
-        return true;
+        return _danismanDeposu.Ekle(temizAd);
     }
 
     public bool DanismanPasifeAl(Danisman danisman)
     {
-        return danisman.PasifeAl();
+        // Listedeki bilgi eski olabilir, son halini veritabanından alıyoruz.
+        foreach (Danisman d in _danismanDeposu.Listele())
+        {
+            if (d.Id == danisman.Id && d.PasifeAl())
+            {
+                _danismanDeposu.AktifGuncelle(d);
+                return true;
+            }
+        }
+        return false;
     }
 
     public GorusmeTuru[] TurleriGetir()
@@ -111,16 +119,48 @@ public class RandevuServisi
 
     public bool Onayla(Randevu randevu)
     {
-        return randevu.Onayla();
+        Randevu? guncel = Bul(randevu.Id);
+        if (guncel == null || !guncel.Onayla())
+            return false;
+
+        _randevuDeposu.DurumGuncelle(guncel);
+        return true;
     }
 
     public bool Tamamla(Randevu randevu, string not)
     {
-        return randevu.Tamamla(not);
+        Randevu? guncel = Bul(randevu.Id);
+        if (guncel == null || !guncel.Tamamla(not))
+            return false;
+
+        _randevuDeposu.DurumGuncelle(guncel);
+        return true;
     }
 
     public bool IptalEt(Randevu randevu)
     {
-        return randevu.IptalEt();
+        Randevu? guncel = Bul(randevu.Id);
+        if (guncel == null || !guncel.IptalEt())
+            return false;
+
+        _randevuDeposu.DurumGuncelle(guncel);
+        return true;
+    }
+
+    // Randevunun veritabanındaki son halini getirir.
+    private Randevu? Bul(int id)
+    {
+        foreach (Randevu r in _randevuDeposu.Listele())
+        {
+            if (r.Id == id)
+                return r;
+        }
+        return null;
+    }
+
+    // Formlar veri katmanını bilmediği için hata mesajını servisten alır.
+    public static string HataAciklamasi(Exception hata)
+    {
+        return Veritabani.HataAciklamasi(hata);
     }
 }

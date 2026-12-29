@@ -19,4 +19,9 @@ public class BellekRandevuDeposu : IRandevuDeposu
     {
         return _randevular.ToArray();
     }
+
+    public void DurumGuncelle(Randevu randevu)
+    {
+        // Listede aynı nesne duruyor, ayrıca kaydetmeye gerek yok.
+    }
 }
