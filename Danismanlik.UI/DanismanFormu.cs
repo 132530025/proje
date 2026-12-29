@@ -100,6 +100,7 @@ public partial class DanismanFormu : Form
     {
         // Liste yenilenince aynı randevu seçili kalsın.
         Randevu? secili = dgvRandevular.CurrentRow?.Tag as Randevu;
+        bool bulundu = false;
         dgvRandevular.Rows.Clear();
 
         try
@@ -118,8 +119,15 @@ public partial class DanismanFormu : Form
                 dgvRandevular.Rows[satir].Tag = r;
 
                 if (secili != null && r.Id == secili.Id)
+                {
                     dgvRandevular.CurrentCell = dgvRandevular.Rows[satir].Cells[0];
+                    bulundu = true;
+                }
             }
+
+            // Seçili randevu artık listede yoksa seçim boş kalsın, düğmeler başka randevuyu değiştirmesin.
+            if (!bulundu)
+                dgvRandevular.CurrentCell = null;
         }
         catch (Exception hata)
         {
