@@ -14,7 +14,7 @@ Amaç, öğrencinin kapıda beklememesi ve danışmanın randevularının çakı
 - Öğrenci danışmanın boş saatlerinden birini seçip randevu alır. Randevu önce "Bekliyor" durumundadır.
 - Danışman randevuyu onaylar. Görüşme bittikten sonra görüşme notu yazıp randevuyu tamamlar.
 - Öğrenci de danışman da randevuyu iptal edebilir. Saat yeniden boşalır.
-- Herkes sadece kendi randevularını görür. Danışman listeyi duruma, öğrenci numarasına ve güne göre filtreler.
+- Herkes sadece kendi randevularını görür. Öğrenci listeyi duruma göre, danışman duruma, öğrenci numarasına ve güne göre filtreler.
 - Yeni danışman eklenebilir, ayrılan danışman pasife alınır.
 
 ## İşlem ne zaman biter?

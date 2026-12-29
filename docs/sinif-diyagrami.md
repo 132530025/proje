@@ -8,8 +8,8 @@ classDiagram
         +string AdSoyad
         -string _sifreOzeti
         +SifreDogruMu(sifre string) bool
-        +Tanitim() string
-        +RandevusuMu(randevu Randevu) bool
+        +Tanitim()* string
+        +RandevusuMu(randevu Randevu)* bool
     }
     class Ogrenci {
         +string OgrenciNo
@@ -27,6 +27,8 @@ classDiagram
     }
     class Randevu {
         +int Id
+        +Danisman Danisman
+        +DateTime Baslangic
         +DateTime Bitis
         +string Konu
         +string Durum
@@ -40,7 +42,7 @@ classDiagram
         <<abstract>>
         +string Ad
         +int SureDakika
-        +Aciklama() string
+        +Aciklama()* string
     }
     class YuzYuzeGorusme
     class OnlineGorusme
@@ -96,7 +98,7 @@ classDiagram
 - **Kullanici:** Öğrenci ve danışmanın ortak yanları (ad, şifre kontrolü) burada. `RandevusuMu` metodunu ikisi farklı uygular: öğrenci kendi aldığı, danışman kendisinden alınan randevuya "benim" der. Servis, kullanıcının hangisi olduğunu bilmeden bu metodu çağırır.
 - **Danisman - MusaitSaat - Randevu:** Danışman saat ekler, öğrenci bu saate randevu alır. İptal edilen randevular da saklandığı için bir saatin birden çok randevu kaydı olabilir ama iptal edilmemiş en fazla bir randevusu olur.
 - **Randevu - GorusmeTuru:** Her randevunun bir görüşme türü vardır. Bitiş saati türün süresinden hesaplanır.
-- **Arayüz:** Servisler randevuların nerede saklandığını bilmiyor, sadece IRandevuDeposu'nu kullanıyor. İlk haftalarda BellekRandevuDeposu vardı, veritabanına geçince yerine MySqlRandevuDeposu geldi.
+- **Arayüz:** Servis metotları randevulara IRandevuDeposu üzerinden ulaşıyor. Hangi deponun kullanılacağı serviste tek satırda seçiliyor. İlk haftalarda BellekRandevuDeposu vardı, veritabanına geçince yerine MySqlRandevuDeposu geldi.
 - **Sifre:** Şifrenin özetini hesaplayan yardımcı sınıf. Kullanici, girişte bunu kullanır.
 
 ## Katmanlar
