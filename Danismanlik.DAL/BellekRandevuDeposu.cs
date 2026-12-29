@@ -8,11 +8,18 @@ public class BellekRandevuDeposu : IRandevuDeposu
     private readonly List<Randevu> _randevular = new();
     private int _sonId = 0;
 
-    public void Ekle(Randevu randevu)
+    public bool Ekle(Randevu randevu)
     {
+        foreach (Randevu r in _randevular)
+        {
+            if (r.Saat.Id == randevu.Saat.Id && r.Durum != "İptal")
+                return false;
+        }
+
         _sonId++;
         randevu.Id = _sonId;
         _randevular.Add(randevu);
+        return true;
     }
 
     public Randevu[] Listele()

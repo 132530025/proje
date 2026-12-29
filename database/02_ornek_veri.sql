@@ -12,7 +12,15 @@ INSERT IGNORE INTO ogrenci (id, ogrenci_no, ad_soyad, sifre_ozeti) VALUES
     (2, '100000002', 'Kerem Tunç', 'GpqzLoXQMjO1oVE7vJxtLA==:/K3zhLYG3KG2Zh3q8zpgGgKksVENxD7Ku4+OWZUe020='),
     (3, '100000003', 'Derya Koçak', 'AyISf+MVYf1yzE0rZhN9oQ==:mWy/YrNdbCerARzR5NYJlfiNLNaAsFa/3Ohf+3bu22A=');
 
-INSERT IGNORE INTO randevu (id, danisman_id, ogrenci_no, tur, baslangic, konu, durum, gorusme_notu) VALUES
-    (1, 1, '100000001', 'YuzYuze', '2026-12-21 10:00:00', 'Ders seçimi', 'Tamamlandı', 'Seçmeli dersler konuşuldu.'),
-    (2, 1, '100000002', 'Online', '2027-01-18 11:00:00', 'Staj başvurusu', 'Onaylandı', ''),
-    (3, 2, '100000003', 'YuzYuze', '2027-01-19 14:00:00', 'Bitirme projesi', 'Bekliyor', '');
+INSERT IGNORE INTO musait_saat (id, danisman_id, baslangic) VALUES
+    (1, 1, '2026-12-21 10:00:00'),
+    (2, 1, '2027-01-18 10:00:00'),
+    (3, 1, '2027-01-18 10:20:00'),
+    (4, 1, '2027-01-18 10:40:00'),
+    (5, 2, '2027-01-19 14:00:00'),
+    (6, 2, '2027-01-19 14:20:00');
+
+INSERT IGNORE INTO randevu (id, ogrenci_id, saat_id, tur, konu, durum, gorusme_notu) VALUES
+    (1, 1, 1, 'YuzYuze', 'Ders seçimi', 'Tamamlandı', 'Seçmeli dersler konuşuldu.'),
+    (2, 2, 2, 'Online', 'Staj başvurusu', 'Onaylandı', ''),
+    (3, 3, 5, 'YuzYuze', 'Bitirme projesi', 'Bekliyor', '');

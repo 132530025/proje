@@ -13,4 +13,10 @@ public class Ogrenci : Kullanici
     {
         return "Öğrenci: " + AdSoyad + " (" + OgrenciNo + ")";
     }
+
+    // Kendi aldığı randevular
+    public override bool RandevusuMu(Randevu randevu)
+    {
+        return randevu.Ogrenci.Id == Id;
+    }
 }

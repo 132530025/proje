@@ -69,7 +69,7 @@ public partial class GirisFormu : Form
             return;
         }
 
-        EkraniAc(new RandevuFormu());
+        EkraniAc(new OgrenciFormu(ogrenci));
     }
 
     private void DanismanGirisi()
@@ -87,7 +87,7 @@ public partial class GirisFormu : Form
             return;
         }
 
-        EkraniAc(new RandevuFormu());
+        EkraniAc(new DanismanFormu(danisman));
     }
 
     // Kullanıcı ekranını kapatınca giriş ekranı geri gelir.

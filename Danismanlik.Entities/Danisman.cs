@@ -24,6 +24,12 @@ public class Danisman : Kullanici
         return "Danışman: " + AdSoyad;
     }
 
+    // Kendisinden alınan randevular
+    public override bool RandevusuMu(Randevu randevu)
+    {
+        return randevu.Danisman.Id == Id;
+    }
+
     public override string ToString()
     {
         if (Aktif)

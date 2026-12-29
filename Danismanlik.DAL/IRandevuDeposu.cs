@@ -6,7 +6,8 @@ namespace Danismanlik.DAL;
 // MySqlRandevuDeposu veritabanında, BellekRandevuDeposu bellekte saklar.
 public interface IRandevuDeposu
 {
-    void Ekle(Randevu randevu);
+    // Saat o sırada başkası tarafından alındıysa false döner.
+    bool Ekle(Randevu randevu);
     Randevu[] Listele();
     void DurumGuncelle(Randevu randevu);
 }
