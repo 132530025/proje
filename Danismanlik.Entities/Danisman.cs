@@ -1,21 +1,11 @@
 namespace Danismanlik.Entities;
 
-public class Danisman
+public class Danisman : Kullanici
 {
-    public int Id { get; }
-    public string AdSoyad { get; }
+    // Danışman silinmez, pasife alınır. Pasif danışman giriş yapamaz, randevu alamaz.
+    public bool Aktif { get; private set; }
 
-    // Danışman silinmez, pasife alınır. Pasif danışmana yeni randevu verilmez.
-    public bool Aktif { get; private set; } = true;
-
-    public Danisman(int id, string adSoyad)
-    {
-        Id = id;
-        AdSoyad = adSoyad;
-    }
-
-    // Veritabanından okurken kullanılır.
-    public Danisman(int id, string adSoyad, bool aktif) : this(id, adSoyad)
+    public Danisman(int id, string adSoyad, bool aktif = true, string sifreOzeti = "") : base(id, adSoyad, sifreOzeti)
     {
         Aktif = aktif;
     }
@@ -27,6 +17,11 @@ public class Danisman
 
         Aktif = false;
         return true;
+    }
+
+    public override string Tanitim()
+    {
+        return "Danışman: " + AdSoyad;
     }
 
     public override string ToString()

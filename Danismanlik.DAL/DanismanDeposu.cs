@@ -11,24 +11,25 @@ public class DanismanDeposu
         List<Danisman> danismanlar = new();
         using var baglanti = Veritabani.BaglantiAc();
 
-        const string sql = "SELECT id, ad_soyad, aktif FROM danisman ORDER BY id;";
+        const string sql = "SELECT id, ad_soyad, aktif, sifre_ozeti FROM danisman ORDER BY id;";
         using var komut = new MySqlCommand(sql, baglanti);
         using var okuyucu = komut.ExecuteReader();
         while (okuyucu.Read())
         {
             danismanlar.Add(new Danisman(
-                okuyucu.GetInt32(0), okuyucu.GetString(1), okuyucu.GetBoolean(2)));
+                okuyucu.GetInt32(0), okuyucu.GetString(1), okuyucu.GetBoolean(2), okuyucu.GetString(3)));
         }
         return danismanlar.ToArray();
     }
 
-    public bool Ekle(string adSoyad)
+    public bool Ekle(string adSoyad, string sifreOzeti)
     {
         using var baglanti = Veritabani.BaglantiAc();
 
-        const string sql = "INSERT INTO danisman (ad_soyad) VALUES (@ad);";
+        const string sql = "INSERT INTO danisman (ad_soyad, sifre_ozeti) VALUES (@ad, @ozet);";
         using var komut = new MySqlCommand(sql, baglanti);
         komut.Parameters.AddWithValue("@ad", adSoyad);
+        komut.Parameters.AddWithValue("@ozet", sifreOzeti);
 
         try
         {
