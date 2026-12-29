@@ -27,16 +27,23 @@ public partial class RandevuFormu : Form
 
     private void DanismanlariYukle()
     {
-        // Randevu verirken sadece aktif danışmanlar
-        cmbDanisman.DisplayMember = nameof(Danisman.AdSoyad);
-        cmbDanisman.DataSource = _servis.AktifDanismanlariGetir();
+        try
+        {
+            // Randevu verirken sadece aktif danışmanlar
+            cmbDanisman.DisplayMember = nameof(Danisman.AdSoyad);
+            cmbDanisman.DataSource = _servis.AktifDanismanlariGetir();
 
-        // Filtrede hepsi, ilk seçenek "Tümü"
-        cmbFiltreDanisman.Items.Clear();
-        cmbFiltreDanisman.Items.Add("Tümü");
-        foreach (Danisman d in _servis.DanismanlariGetir())
-            cmbFiltreDanisman.Items.Add(d);
-        cmbFiltreDanisman.SelectedIndex = 0;
+            // Filtrede hepsi, ilk seçenek "Tümü"
+            cmbFiltreDanisman.Items.Clear();
+            cmbFiltreDanisman.Items.Add("Tümü");
+            foreach (Danisman d in _servis.DanismanlariGetir())
+                cmbFiltreDanisman.Items.Add(d);
+            cmbFiltreDanisman.SelectedIndex = 0;
+        }
+        catch (Exception hata)
+        {
+            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+        }
     }
 
     private void BtnDanismanlar_Click(object? sender, EventArgs e)
@@ -82,36 +89,50 @@ public partial class RandevuFormu : Form
         DateTime saat = dtpSaat.Value;
         DateTime baslangic = dtpTarih.Value.Date.AddHours(saat.Hour).AddMinutes(saat.Minute);
 
-        string sonuc = _servis.Olustur(danisman, txtOgrenciNo.Text, tur, baslangic, txtKonu.Text);
-        if (sonuc != "")
+        try
         {
-            lblMesaj.Text = sonuc;
-            return;
-        }
+            string sonuc = _servis.Olustur(danisman, txtOgrenciNo.Text, tur, baslangic, txtKonu.Text);
+            if (sonuc != "")
+            {
+                lblMesaj.Text = sonuc;
+                return;
+            }
 
-        lblMesaj.Text = "Randevu oluşturuldu.";
-        txtOgrenciNo.Clear();
-        txtKonu.Clear();
-        ListeyiGoster();
+            lblMesaj.Text = "Randevu oluşturuldu.";
+            txtOgrenciNo.Clear();
+            txtKonu.Clear();
+            ListeyiGoster();
+        }
+        catch (Exception hata)
+        {
+            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+        }
     }
 
     private void ListeyiGoster()
     {
         dgvRandevular.Rows.Clear();
 
-        // "Tümü" seçiliyse SelectedItem bir Danisman değildir, o zaman null olur.
-        Danisman? filtreDanisman = cmbFiltreDanisman.SelectedItem as Danisman;
-        string filtreDurum = cmbFiltreDurum.Text;
-        if (filtreDurum == "")
-            filtreDurum = "Tümü";
-
-        foreach (Randevu r in _servis.Ara(filtreDanisman, filtreDurum, txtAra.Text))
+        try
         {
-            int satir = dgvRandevular.Rows.Add(r.Id, r.Danisman.AdSoyad, r.OgrenciNo, r.Tur.Ad,
-                r.Baslangic.ToString("dd.MM.yyyy HH:mm"), r.Bitis.ToString("HH:mm"), r.Durum, r.Konu);
+            // "Tümü" seçiliyse SelectedItem bir Danisman değildir, o zaman null olur.
+            Danisman? filtreDanisman = cmbFiltreDanisman.SelectedItem as Danisman;
+            string filtreDurum = cmbFiltreDurum.Text;
+            if (filtreDurum == "")
+                filtreDurum = "Tümü";
 
-            // Satıra randevu nesnesini de bağlıyoruz, düğmelerde seçili randevuyu buradan alacağız.
-            dgvRandevular.Rows[satir].Tag = r;
+            foreach (Randevu r in _servis.Ara(filtreDanisman, filtreDurum, txtAra.Text))
+            {
+                int satir = dgvRandevular.Rows.Add(r.Id, r.Danisman.AdSoyad, r.OgrenciNo, r.Tur.Ad,
+                    r.Baslangic.ToString("dd.MM.yyyy HH:mm"), r.Bitis.ToString("HH:mm"), r.Durum, r.Konu);
+
+                // Satıra randevu nesnesini de bağlıyoruz, düğmelerde seçili randevuyu buradan alacağız.
+                dgvRandevular.Rows[satir].Tag = r;
+            }
+        }
+        catch (Exception hata)
+        {
+            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
         }
     }
 
@@ -132,14 +153,21 @@ public partial class RandevuFormu : Form
             return;
         }
 
-        if (!_servis.Onayla(secili))
+        try
         {
-            lblMesaj.Text = "Sadece bekleyen randevu onaylanabilir.";
-            return;
-        }
+            if (!_servis.Onayla(secili))
+            {
+                lblMesaj.Text = "Sadece bekleyen randevu onaylanabilir.";
+                return;
+            }
 
-        lblMesaj.Text = "Randevu onaylandı.";
-        ListeyiGoster();
+            lblMesaj.Text = "Randevu onaylandı.";
+            ListeyiGoster();
+        }
+        catch (Exception hata)
+        {
+            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+        }
     }
 
     private void BtnTamamla_Click(object? sender, EventArgs e)
@@ -151,15 +179,22 @@ public partial class RandevuFormu : Form
             return;
         }
 
-        if (!_servis.Tamamla(secili, txtNot.Text))
+        try
         {
-            lblMesaj.Text = "Randevu onaylı olmalı ve görüşme notu boş olmamalı.";
-            return;
-        }
+            if (!_servis.Tamamla(secili, txtNot.Text))
+            {
+                lblMesaj.Text = "Randevu onaylı olmalı ve görüşme notu boş olmamalı.";
+                return;
+            }
 
-        lblMesaj.Text = "Randevu tamamlandı.";
-        txtNot.Clear();
-        ListeyiGoster();
+            lblMesaj.Text = "Randevu tamamlandı.";
+            txtNot.Clear();
+            ListeyiGoster();
+        }
+        catch (Exception hata)
+        {
+            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+        }
     }
 
     private void BtnIptal_Click(object? sender, EventArgs e)
@@ -171,13 +206,20 @@ public partial class RandevuFormu : Form
             return;
         }
 
-        if (!_servis.IptalEt(secili))
+        try
         {
-            lblMesaj.Text = "Tamamlanmış veya iptal edilmiş randevu iptal edilemez.";
-            return;
-        }
+            if (!_servis.IptalEt(secili))
+            {
+                lblMesaj.Text = "Tamamlanmış veya iptal edilmiş randevu iptal edilemez.";
+                return;
+            }
 
-        lblMesaj.Text = "Randevu iptal edildi.";
-        ListeyiGoster();
+            lblMesaj.Text = "Randevu iptal edildi.";
+            ListeyiGoster();
+        }
+        catch (Exception hata)
+        {
+            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+        }
     }
 }

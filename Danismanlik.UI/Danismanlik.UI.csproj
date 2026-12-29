@@ -10,4 +10,7 @@
     <ProjectReference Include="..\Danismanlik.BLL\Danismanlik.BLL.csproj" />
     <ProjectReference Include="..\Danismanlik.Entities\Danismanlik.Entities.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Update="ayarlar.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
