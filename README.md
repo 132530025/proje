@@ -4,6 +4,8 @@ Nesne Yönelimli Programlama (IYZ2209) dönem projesi, G10.
 
 Öğrenci: Recep Berkay Ünsal (bireysel)
 
+Proje panosu: https://github.com/users/132530025/projects/2
+
 ## Amaç
 
 Öğrencilerin danışman hocalarıyla görüşmek için aldığı randevuları kaydeden bir Windows Forms uygulaması. Görevli randevuyu oluşturur, onaylar, görüşmeden sonra not yazıp tamamlar ya da iptal eder.
