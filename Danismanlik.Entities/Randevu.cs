@@ -5,30 +5,31 @@ namespace Danismanlik.Entities;
 public class Randevu
 {
     public int Id { get; set; }
-    public Danisman Danisman { get; }
-    public string OgrenciNo { get; }
+    public Ogrenci Ogrenci { get; }
+    public MusaitSaat Saat { get; }
     public GorusmeTuru Tur { get; }
-    public DateTime Baslangic { get; }
     public string Konu { get; }
 
     // Durum dışarıdan değiştirilemez, sadece aşağıdaki metotlarla değişir.
     public string Durum { get; private set; } = "Bekliyor";
     public string GorusmeNotu { get; private set; } = "";
 
+    // Danışman ve başlangıç, seçilen saatten gelir.
+    public Danisman Danisman => Saat.Danisman;
+    public DateTime Baslangic => Saat.Baslangic;
     public DateTime Bitis => Baslangic.AddMinutes(Tur.SureDakika);
 
-    public Randevu(Danisman danisman, string ogrenciNo, GorusmeTuru tur, DateTime baslangic, string konu)
+    public Randevu(Ogrenci ogrenci, MusaitSaat saat, GorusmeTuru tur, string konu)
     {
-        Danisman = danisman;
-        OgrenciNo = ogrenciNo;
+        Ogrenci = ogrenci;
+        Saat = saat;
         Tur = tur;
-        Baslangic = baslangic;
         Konu = konu;
     }
 
     // Veritabanından okurken kullanılır, kayıtlı durum ve not geri yüklenir.
-    public Randevu(int id, Danisman danisman, string ogrenciNo, GorusmeTuru tur, DateTime baslangic, string konu,
-        string durum, string gorusmeNotu) : this(danisman, ogrenciNo, tur, baslangic, konu)
+    public Randevu(int id, Ogrenci ogrenci, MusaitSaat saat, GorusmeTuru tur, string konu,
+        string durum, string gorusmeNotu) : this(ogrenci, saat, tur, konu)
     {
         Id = id;
         Durum = durum;

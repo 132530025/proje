@@ -11,6 +11,7 @@ public class KullaniciServisi
 
     private readonly OgrenciDeposu _ogrenciDeposu = new();
     private readonly DanismanDeposu _danismanDeposu = new();
+    private readonly IRandevuDeposu _randevuDeposu = new MySqlRandevuDeposu();
 
     // Numara veya şifre yanlışsa null döner.
     public Ogrenci? OgrenciGiris(string ogrenciNo, string sifre)
@@ -99,17 +100,27 @@ public class KullaniciServisi
         return "";
     }
 
-    public bool DanismanPasifeAl(Danisman danisman)
+    // Pasife alınırsa "" döner, alınmazsa sebebini döner.
+    public string DanismanPasifeAl(Danisman girisYapan, Danisman secili)
     {
+        if (secili.Id == girisYapan.Id)
+            return "Kendinizi pasife alamazsınız.";
+
+        foreach (Randevu r in _randevuDeposu.Listele())
+        {
+            if (secili.RandevusuMu(r) && (r.Durum == "Bekliyor" || r.Durum == "Onaylandı"))
+                return "Bu danışmanın bitmemiş randevuları var.";
+        }
+
         // Listedeki bilgi eski olabilir, son halini veritabanından alıyoruz.
         foreach (Danisman d in _danismanDeposu.Listele())
         {
-            if (d.Id == danisman.Id && d.PasifeAl())
+            if (d.Id == secili.Id && d.PasifeAl())
             {
                 _danismanDeposu.AktifGuncelle(d);
-                return true;
+                return "";
             }
         }
-        return false;
+        return "Bu danışman zaten pasif.";
     }
 }

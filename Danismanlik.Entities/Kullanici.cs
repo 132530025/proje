@@ -23,4 +23,7 @@ public abstract class Kullanici
 
     // Ekranın üstünde kimin giriş yaptığını göstermek için
     public abstract string Tanitim();
+
+    // Randevu bu kullanıcıya mı ait? Öğrenci ve danışman buna farklı cevap verir.
+    public abstract bool RandevusuMu(Randevu randevu);
 }

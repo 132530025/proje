@@ -7,24 +7,32 @@ namespace Danismanlik.DAL;
 
 public class MySqlRandevuDeposu : IRandevuDeposu
 {
-    public void Ekle(Randevu randevu)
+    public bool Ekle(Randevu randevu)
     {
         using var baglanti = Veritabani.BaglantiAc();
 
         const string sql =
-            "INSERT INTO randevu (danisman_id, ogrenci_no, tur, baslangic, konu, durum, gorusme_notu)" +
-            " VALUES (@danismanId, @ogrenciNo, @tur, @baslangic, @konu, @durum, @not);";
+            "INSERT INTO randevu (saat_id, ogrenci_id, tur, konu, durum, gorusme_notu)" +
+            " VALUES (@saatId, @ogrenciId, @tur, @konu, @durum, @not);";
         using var komut = new MySqlCommand(sql, baglanti);
-        komut.Parameters.AddWithValue("@danismanId", randevu.Danisman.Id);
-        komut.Parameters.AddWithValue("@ogrenciNo", randevu.OgrenciNo);
+        komut.Parameters.AddWithValue("@saatId", randevu.Saat.Id);
+        komut.Parameters.AddWithValue("@ogrenciId", randevu.Ogrenci.Id);
         komut.Parameters.AddWithValue("@tur", TurKodu(randevu.Tur));
-        komut.Parameters.AddWithValue("@baslangic", randevu.Baslangic);
         komut.Parameters.AddWithValue("@konu", randevu.Konu);
         komut.Parameters.AddWithValue("@durum", randevu.Durum);
         komut.Parameters.AddWithValue("@not", randevu.GorusmeNotu);
-        komut.ExecuteNonQuery();
+
+        try
+        {
+            komut.ExecuteNonQuery();
+        }
+        catch (MySqlException ex) when (ex.Number == 1062)
+        {
+            return false; // UNIQUE(aktif_saat_id): bu saat az önce alınmış.
+        }
 
         randevu.Id = (int)komut.LastInsertedId;
+        return true;
     }
 
     public Randevu[] Listele()
@@ -33,17 +41,24 @@ public class MySqlRandevuDeposu : IRandevuDeposu
         using var baglanti = Veritabani.BaglantiAc();
 
         const string sql =
-            "SELECT r.id, r.ogrenci_no, r.tur, r.baslangic, r.konu, r.durum, r.gorusme_notu," +
-            " d.id, d.ad_soyad, d.aktif" +
-            " FROM randevu r JOIN danisman d ON d.id = r.danisman_id ORDER BY r.id;";
+            "SELECT r.id, r.tur, r.konu, r.durum, r.gorusme_notu," +
+            " o.id, o.ogrenci_no, o.ad_soyad, s.id, s.baslangic, d.id, d.ad_soyad, d.aktif" +
+            " FROM randevu r" +
+            " JOIN ogrenci o ON o.id = r.ogrenci_id" +
+            " JOIN musait_saat s ON s.id = r.saat_id" +
+            " JOIN danisman d ON d.id = s.danisman_id" +
+            " ORDER BY s.baslangic, r.id;";
         using var komut = new MySqlCommand(sql, baglanti);
         using var okuyucu = komut.ExecuteReader();
         while (okuyucu.Read())
         {
-            var danisman = new Danisman(okuyucu.GetInt32(7), okuyucu.GetString(8), okuyucu.GetBoolean(9));
+            string durum = okuyucu.GetString(3);
+            var ogrenci = new Ogrenci(okuyucu.GetInt32(5), okuyucu.GetString(6), okuyucu.GetString(7));
+            var danisman = new Danisman(okuyucu.GetInt32(10), okuyucu.GetString(11), okuyucu.GetBoolean(12));
+            var saat = new MusaitSaat(okuyucu.GetInt32(8), danisman, okuyucu.GetDateTime(9), durum != "İptal");
             randevular.Add(new Randevu(
-                okuyucu.GetInt32(0), danisman, okuyucu.GetString(1), TurOlustur(okuyucu.GetString(2)),
-                okuyucu.GetDateTime(3), okuyucu.GetString(4), okuyucu.GetString(5), okuyucu.GetString(6)));
+                okuyucu.GetInt32(0), ogrenci, saat, TurOlustur(okuyucu.GetString(1)),
+                okuyucu.GetString(2), durum, okuyucu.GetString(4)));
         }
         return randevular.ToArray();
     }
