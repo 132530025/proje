@@ -55,6 +55,8 @@ Gerekenler: Windows, .NET 8 SDK (ya da Visual Studio 2022) ve bir MySQL 8 verita
 | Öğrenci | 100000002 (Kerem Tunç) |
 | Öğrenci | 100000003 (Derya Koçak) |
 
+Dr. Zeynep Demir pasif danışman örneğidir, giriş listesinde görünmez.
+
 ## Kullanım
 
 1. Danışman adını seçip şifresiyle girer. Tarih ve saat seçip uygun saatlerini ekler.
@@ -72,4 +74,5 @@ Bir işlem kurala uymuyorsa ya da veritabanına ulaşılamıyorsa sebebi ekranda
 - Çok kez yanlış şifre girilince hesap kilitlenmiyor.
 - Başka bir bilgisayarda yapılan değişiklik "Yenile" düğmesine basınca görünür.
 - Öğrenci ve danışman aynı randevuyu tam aynı anda değiştirirse son yapılan işlem kalır.
+- Onaylı randevu, görüşme saati gelmeden de tamamlanabiliyor.
 - Pasife alınan danışman ekrandan tekrar aktif yapılamıyor.
