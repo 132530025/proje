@@ -48,9 +48,10 @@ public class RandevuServisi
         if (baslangic < DateTime.Now)
             return "Geçmiş bir saat eklenemez.";
 
-        foreach (MusaitSaat s in SaatleriGetir(danisman))
+        // Başlamış ama bitmemiş saat de çakışabilir, o yüzden bütün saatlere bakıyoruz.
+        foreach (MusaitSaat s in _saatDeposu.Listele())
         {
-            if (s.Kesisiyor(baslangic))
+            if (s.Danisman.Id == danisman.Id && s.Kesisiyor(baslangic))
                 return "Bu saat, " + s.Baslangic.ToString("HH:mm") + " saatinizle çakışıyor.";
         }
 

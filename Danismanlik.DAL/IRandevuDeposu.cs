@@ -2,7 +2,7 @@ using Danismanlik.Entities;
 
 namespace Danismanlik.DAL;
 
-// Randevuların nerede saklandığını servis bilmez.
+// Servis metotları randevulara bu arayüz üzerinden ulaşır.
 // MySqlRandevuDeposu veritabanında, BellekRandevuDeposu bellekte saklar.
 public interface IRandevuDeposu
 {

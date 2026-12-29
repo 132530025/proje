@@ -5,7 +5,7 @@ using MySqlConnector;
 
 namespace Danismanlik.DAL;
 
-// İki depo da bağlantıyı buradan alır.
+// MySQL kullanan bütün depolar bağlantıyı buradan alır.
 public static class Veritabani
 {
     public static MySqlConnection BaglantiAc()
