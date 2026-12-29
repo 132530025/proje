@@ -37,10 +37,18 @@ classDiagram
         <<interface>>
         +Ekle(randevu Randevu)
         +Listele() Randevu[]
+        +DurumGuncelle(randevu Randevu)
     }
 
     class BellekRandevuDeposu
+    class MySqlRandevuDeposu
     class DanismanDeposu
+    class Veritabani {
+        <<static>>
+        +BaglantiAc() MySqlConnection
+        +HataAciklamasi(hata Exception) string
+    }
+    class BaglantiAyari
     class RandevuServisi
 
     GorusmeTuru <|-- YuzYuzeGorusme
@@ -48,6 +56,10 @@ classDiagram
     Danisman "1" -- "0..*" Randevu : randevuları
     Randevu --> "1" GorusmeTuru : türü
     IRandevuDeposu <|.. BellekRandevuDeposu
+    IRandevuDeposu <|.. MySqlRandevuDeposu
+    MySqlRandevuDeposu ..> Veritabani
+    DanismanDeposu ..> Veritabani
+    Veritabani ..> BaglantiAyari
     RandevuServisi --> IRandevuDeposu
     RandevuServisi --> DanismanDeposu
 ```
@@ -57,7 +69,8 @@ classDiagram
 - **Danisman - Randevu:** Bir danışmanın hiç randevusu olmayabilir ya da çok randevusu olabilir (0..*). Her randevu tek bir danışmana aittir.
 - **Randevu - GorusmeTuru:** Her randevunun bir görüşme türü vardır. Bitiş saati türün süresinden hesaplanır.
 - **Kalıtım:** YuzYuzeGorusme ve OnlineGorusme, GorusmeTuru'dan türüyor ve süreyle açıklamayı override ediyor.
-- **Arayüz:** RandevuServisi randevuların nerede saklandığını bilmiyor, sadece IRandevuDeposu'nu kullanıyor. Şimdilik bellekte, sonra MySQL'de saklanacak.
+- **Arayüz:** RandevuServisi randevuların nerede saklandığını bilmiyor, sadece IRandevuDeposu'nu kullanıyor. İlk haftalarda BellekRandevuDeposu vardı, veritabanına geçince yerine MySqlRandevuDeposu geldi. İkisi aynı arayüzü uyguladığı için iş kurallarını yeniden yazmam gerekmedi.
+- **Veritabani:** İki depo da bağlantıyı buradan alıyor. Bağlantı bilgileri ayarlar.json dosyasından okunuyor.
 
 ## Katmanlar
 
@@ -65,5 +78,5 @@ classDiagram
 |---|---|
 | Danismanlik.UI | RandevuFormu, DanismanFormu |
 | Danismanlik.BLL | RandevuServisi |
-| Danismanlik.DAL | IRandevuDeposu, BellekRandevuDeposu, DanismanDeposu |
+| Danismanlik.DAL | IRandevuDeposu, MySqlRandevuDeposu, BellekRandevuDeposu, DanismanDeposu, Veritabani, BaglantiAyari |
 | Danismanlik.Entities | Danisman, Randevu, GorusmeTuru, YuzYuzeGorusme, OnlineGorusme |

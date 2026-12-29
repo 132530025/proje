@@ -40,6 +40,11 @@ Randevu "Tamamlandı" ya da "İptal" durumuna geçince o randevuyla ilgili işle
 
 Randevunun bitiş saati seçilen türün süresine göre hesaplanır. Bu yüzden görüşme türünü soyut sınıf yaptım, iki tür bu sınıftan türüyor.
 
-## Şimdilik olmayanlar
+## Veriler
 
-- Veriler şimdilik bellekte tutuluyor, program kapanınca siliniyor. Bölüm sunucusundaki MySQL veritabanına bağlanınca kalıcı olacak.
+Danışmanlar ve randevular MySQL veritabanında tutulur, program kapanınca silinmez.
+
+## Kapsam dışı
+
+- Kullanıcı girişi yok.
+- Öğrenciler kendileri randevu almıyor, randevuyu görevli giriyor.
