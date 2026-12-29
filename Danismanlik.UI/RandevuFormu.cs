@@ -8,6 +8,7 @@ namespace Danismanlik.UI;
 public partial class RandevuFormu : Form
 {
     private readonly RandevuServisi _servis = new();
+    private readonly KullaniciServisi _kullaniciServisi = new();
 
     public RandevuFormu()
     {
@@ -31,24 +32,24 @@ public partial class RandevuFormu : Form
         {
             // Randevu verirken sadece aktif danışmanlar
             cmbDanisman.DisplayMember = nameof(Danisman.AdSoyad);
-            cmbDanisman.DataSource = _servis.AktifDanismanlariGetir();
+            cmbDanisman.DataSource = _kullaniciServisi.AktifDanismanlariGetir();
 
             // Filtrede hepsi, ilk seçenek "Tümü"
             cmbFiltreDanisman.Items.Clear();
             cmbFiltreDanisman.Items.Add("Tümü");
-            foreach (Danisman d in _servis.DanismanlariGetir())
+            foreach (Danisman d in _kullaniciServisi.DanismanlariGetir())
                 cmbFiltreDanisman.Items.Add(d);
             cmbFiltreDanisman.SelectedIndex = 0;
         }
         catch (Exception hata)
         {
-            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+            lblMesaj.Text = HataMesaji.Getir(hata);
         }
     }
 
     private void BtnDanismanlar_Click(object? sender, EventArgs e)
     {
-        using var pencere = new DanismanFormu(_servis);
+        using var pencere = new DanismanFormu(_kullaniciServisi);
         pencere.ShowDialog(this);
 
         // Pencere kapanınca eklenen veya pasife alınan danışmanlar görünsün
@@ -105,7 +106,7 @@ public partial class RandevuFormu : Form
         }
         catch (Exception hata)
         {
-            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+            lblMesaj.Text = HataMesaji.Getir(hata);
         }
     }
 
@@ -132,7 +133,7 @@ public partial class RandevuFormu : Form
         }
         catch (Exception hata)
         {
-            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+            lblMesaj.Text = HataMesaji.Getir(hata);
         }
     }
 
@@ -166,7 +167,7 @@ public partial class RandevuFormu : Form
         }
         catch (Exception hata)
         {
-            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+            lblMesaj.Text = HataMesaji.Getir(hata);
         }
     }
 
@@ -193,7 +194,7 @@ public partial class RandevuFormu : Form
         }
         catch (Exception hata)
         {
-            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+            lblMesaj.Text = HataMesaji.Getir(hata);
         }
     }
 
@@ -219,7 +220,7 @@ public partial class RandevuFormu : Form
         }
         catch (Exception hata)
         {
-            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+            lblMesaj.Text = HataMesaji.Getir(hata);
         }
     }
 }

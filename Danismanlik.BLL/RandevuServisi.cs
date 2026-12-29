@@ -8,53 +8,6 @@ namespace Danismanlik.BLL;
 public class RandevuServisi
 {
     private readonly IRandevuDeposu _randevuDeposu = new MySqlRandevuDeposu();
-    private readonly DanismanDeposu _danismanDeposu = new();
-
-    public Danisman[] DanismanlariGetir()
-    {
-        return _danismanDeposu.Listele();
-    }
-
-    // Randevu verirken sadece aktif danışmanlar seçilebilir.
-    public Danisman[] AktifDanismanlariGetir()
-    {
-        List<Danisman> aktifler = new();
-        foreach (Danisman d in _danismanDeposu.Listele())
-        {
-            if (d.Aktif)
-                aktifler.Add(d);
-        }
-        return aktifler.ToArray();
-    }
-
-    public bool DanismanEkle(string adSoyad)
-    {
-        if (string.IsNullOrWhiteSpace(adSoyad))
-            return false;
-
-        string temizAd = adSoyad.Trim();
-        foreach (Danisman d in _danismanDeposu.Listele())
-        {
-            if (string.Equals(d.AdSoyad, temizAd, StringComparison.OrdinalIgnoreCase))
-                return false;
-        }
-
-        return _danismanDeposu.Ekle(temizAd);
-    }
-
-    public bool DanismanPasifeAl(Danisman danisman)
-    {
-        // Listedeki bilgi eski olabilir, son halini veritabanından alıyoruz.
-        foreach (Danisman d in _danismanDeposu.Listele())
-        {
-            if (d.Id == danisman.Id && d.PasifeAl())
-            {
-                _danismanDeposu.AktifGuncelle(d);
-                return true;
-            }
-        }
-        return false;
-    }
 
     public GorusmeTuru[] TurleriGetir()
     {
@@ -156,11 +109,5 @@ public class RandevuServisi
                 return r;
         }
         return null;
-    }
-
-    // Formlar veri katmanını bilmediği için hata mesajını servisten alır.
-    public static string HataAciklamasi(Exception hata)
-    {
-        return Veritabani.HataAciklamasi(hata);
     }
 }

@@ -8,9 +8,9 @@ namespace Danismanlik.UI;
 public partial class DanismanFormu : Form
 {
     // Ana formla aynı servisi kullanıyoruz, böylece eklenen danışman ana formda da görünür.
-    private readonly RandevuServisi _servis;
+    private readonly KullaniciServisi _servis;
 
-    public DanismanFormu(RandevuServisi servis)
+    public DanismanFormu(KullaniciServisi servis)
     {
         InitializeComponent();
         _servis = servis;
@@ -27,7 +27,7 @@ public partial class DanismanFormu : Form
         }
         catch (Exception hata)
         {
-            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+            lblMesaj.Text = HataMesaji.Getir(hata);
         }
     }
 
@@ -35,20 +35,21 @@ public partial class DanismanFormu : Form
     {
         try
         {
-            if (!_servis.DanismanEkle(txtAd.Text))
+            string sonuc = _servis.DanismanEkle(txtAd.Text, txtSifre.Text);
+            if (sonuc != "")
             {
-                lblMesaj.Text = "Ad boş olamaz veya bu danışman zaten kayıtlı.";
-                txtAd.Focus();
+                lblMesaj.Text = sonuc;
                 return;
             }
 
             lblMesaj.Text = "Danışman eklendi.";
             txtAd.Clear();
+            txtSifre.Clear();
             ListeyiGoster();
         }
         catch (Exception hata)
         {
-            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+            lblMesaj.Text = HataMesaji.Getir(hata);
         }
     }
 
@@ -73,7 +74,7 @@ public partial class DanismanFormu : Form
         }
         catch (Exception hata)
         {
-            lblMesaj.Text = RandevuServisi.HataAciklamasi(hata);
+            lblMesaj.Text = HataMesaji.Getir(hata);
         }
     }
 }
